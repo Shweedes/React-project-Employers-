@@ -1,3 +1,4 @@
+import {Component} from "react";
 import './app.css'
 import AppInfo from "../app-info/app-info.jsx";
 import SearchPanel from "../search-panel/search-panel.jsx";
@@ -5,27 +6,51 @@ import AppFilter from "../app-filter/app-filter.jsx";
 import EmployersList from "../employers-list/employers-list.jsx";
 import EmployersAddForm from "../employer-add-form/employers-add-form.jsx";
 
-function App () {
+class App extends Component {
 
-    const data = [
-        {name: 'Alex', salary: 800, increase: true},
-        {name: 'Vanya', salary:900, increase: false},
-        {name: 'Anton', salary: 700, increase: true}
-    ]
+    constructor(props) {
+        super(props);
+        this.state = {
+            data: [
+                {name: 'Alex', salary: 800, increase: true, id: 1},
+                {name: 'Vanya', salary:900, increase: false, id: 2},
+                {name: 'Anton', salary: 700, increase: true, id: 3}
+            ]
+        }
+    }
 
-    return (
-        <div className="app">
-            <AppInfo/>
+    deleteItem = (id) => {
+        this.setState(({data}) => {
+            const index = data.findIndex(item => item.id === id);
 
-            <div className="search-panel">
-                <SearchPanel/>
-                <AppFilter/>
+            // const before = data.slice(0, index)
+            // const after = data.slice(index + 1);
+            //
+            // const newArray = [...before, ...after]
+
+            const newArray = data.filter(item => item.id !== id);
+
+            return{
+                data: newArray
+            }
+        })
+    }
+
+    render() {
+        return (
+            <div className="app">
+                <AppInfo/>
+
+                <div className="search-panel">
+                    <SearchPanel/>
+                    <AppFilter/>
+                </div>
+
+                <EmployersList data={this.state.data} onDelete={this.deleteItem}/>
+                <EmployersAddForm/>
             </div>
-
-            <EmployersList data={data}/>
-            <EmployersAddForm/>
-        </div>
-    )
+        )
+    }
 }
 
 export default App

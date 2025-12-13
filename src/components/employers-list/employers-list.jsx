@@ -1,11 +1,18 @@
 import EmployersListItem from "../employers-list-item/employers-list-item.jsx";
 import './employers-list.css'
 
-const EmployersList = ({data}) => {
+const EmployersList = ({data, onDelete}) => {
 
     const elements = data.map((item) => {
+
+        const {id, ...itemProps} = item;
+
         return (
-            <EmployersListItem{...item} />
+            <EmployersListItem
+                {...itemProps}
+                key={id}
+                onDelete={() => onDelete(id)}
+            />
         )
     })
 
