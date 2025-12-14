@@ -12,9 +12,9 @@ class App extends Component {
         super(props);
         this.state = {
             data: [
-                {name: 'Alex', salary: 800, increase: true, id: 1},
-                {name: 'Vanya', salary:900, increase: false, id: 2},
-                {name: 'Anton', salary: 700, increase: true, id: 3}
+                {name: 'Alex', salary: 800, increase: true, rise: true, id: 1},
+                {name: 'Vanya', salary:900, increase: false, rise: false, id: 2},
+                {name: 'Anton', salary: 700, increase: true, rise: false, id: 3}
             ],
             maxId: 4
         }
@@ -38,6 +38,7 @@ class App extends Component {
                 name: name,
                 salary: salary,
                 increase: false,
+                rise: false,
                 id: maxId
             }
 
@@ -49,17 +50,68 @@ class App extends Component {
         })
     }
 
+    // onToggleIncrease = (id) => {
+    //     // this.setState(({data}) => {
+    //     //     const index = data.findIndex(item => item.id === id)
+    //     //
+    //     //     const old = data[index]
+    //     //     const newItem = {...old, increase: !old.increase}
+    //     //     const newArray = [...data.slice(0, index), newItem, ...data.slice(index + 1)]
+    //     //
+    //     //     return {
+    //     //         data: newArray
+    //     //     }
+    //     // })
+    //
+    //     this.setState(({data}) => ({
+    //         data: data.map((item) => {
+    //             if(item.id === id) {
+    //                 return {...item, increase: !item.increase};
+    //             }
+    //
+    //             return item
+    //         })
+    //     }))
+    // }
+    //
+    // onToggleRise = (id) => {
+    //     this.setState(({data}) => ({
+    //         data: data.map((item) => {
+    //             if(item.id === id) {
+    //                 return {...item, rise: !item.rise};
+    //             }
+    //
+    //             return item
+    //         })
+    //     }))
+    // }
+
+    onToggleProp = (id, prop) => {
+        this.setState(({data}) => ({
+            data: data.map((item) => {
+                if(item.id === id) {
+                    return {...item, [prop]: !item[prop]};
+                }
+
+                return item
+            })
+        }))
+    }
+
+
     render() {
         return (
             <div className="app">
-                <AppInfo/>
+                <AppInfo countEmplIncrease={this.state.data.filter(item => item.increase).length}
+                         countEmpl={this.state.data.length} />
 
                 <div className="search-panel">
                     <SearchPanel/>
                     <AppFilter/>
-                </div>
+                </div> rise: false
 
-                <EmployersList data={this.state.data} onDelete={this.deleteItem}/>
+                <EmployersList data={this.state.data} onDelete={this.deleteItem}
+                               onToggleProp={this.onToggleProp}/>
                 <EmployersAddForm onAdd={this.addItem}/>
             </div>
         )
