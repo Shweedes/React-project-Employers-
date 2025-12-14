@@ -15,23 +15,36 @@ class App extends Component {
                 {name: 'Alex', salary: 800, increase: true, id: 1},
                 {name: 'Vanya', salary:900, increase: false, id: 2},
                 {name: 'Anton', salary: 700, increase: true, id: 3}
-            ]
+            ],
+            maxId: 4
         }
     }
 
     deleteItem = (id) => {
         this.setState(({data}) => {
-            const index = data.findIndex(item => item.id === id);
-
-            // const before = data.slice(0, index)
-            // const after = data.slice(index + 1);
-            //
-            // const newArray = [...before, ...after]
 
             const newArray = data.filter(item => item.id !== id);
 
-            return{
+            return {
                 data: newArray
+            }
+        })
+    }
+
+    addItem = (name, salary) => {
+        this.setState(({data, maxId}) => {
+
+            const newItem = {
+                name: name,
+                salary: salary,
+                increase: false,
+                id: maxId
+            }
+
+
+            return {
+                data: [...data, newItem],
+                maxId: maxId + 1
             }
         })
     }
@@ -47,7 +60,7 @@ class App extends Component {
                 </div>
 
                 <EmployersList data={this.state.data} onDelete={this.deleteItem}/>
-                <EmployersAddForm/>
+                <EmployersAddForm onAdd={this.addItem}/>
             </div>
         )
     }
