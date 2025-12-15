@@ -16,7 +16,8 @@ class App extends Component {
                 {name: 'Vanya', salary:900, increase: false, rise: false, id: 2},
                 {name: 'Anton', salary: 700, increase: true, rise: false, id: 3}
             ],
-            maxId: 4
+            maxId: 4,
+            term: ''
         }
     }
 
@@ -98,19 +99,36 @@ class App extends Component {
         }))
     }
 
+    searchEmp = (items ,term) => {
+        if (term.length === 0) {
+            return items
+        }
+
+        return items.filter(item => {
+            return item.name.indexOf(term) > -1
+        })
+    }
+
+    onUpdateTerm = (term) => {
+        this.setState({term: term})
+    }
 
     render() {
+        const { data, term } = this.state
+        const visibleData = this.searchEmp(data, term)
+
+
         return (
             <div className="app">
-                <AppInfo countEmplIncrease={this.state.data.filter(item => item.increase).length}
-                         countEmpl={this.state.data.length} />
+                <AppInfo countEmplIncrease={data.filter(item => item.increase).length}
+                         countEmpl={data.length} />
 
                 <div className="search-panel">
-                    <SearchPanel/>
+                    <SearchPanel onUpdateTerm={this.onUpdateTerm}/>
                     <AppFilter/>
                 </div> rise: false
 
-                <EmployersList data={this.state.data} onDelete={this.deleteItem}
+                <EmployersList data={visibleData} onDelete={this.deleteItem}
                                onToggleProp={this.onToggleProp}/>
                 <EmployersAddForm onAdd={this.addItem}/>
             </div>
