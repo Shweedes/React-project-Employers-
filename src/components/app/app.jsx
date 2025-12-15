@@ -17,7 +17,8 @@ class App extends Component {
                 {name: 'Anton', salary: 700, increase: true, rise: false, id: 3}
             ],
             maxId: 4,
-            term: ''
+            term: '',
+            filterAttribute: 'all'
         }
     }
 
@@ -99,7 +100,7 @@ class App extends Component {
         }))
     }
 
-    searchEmp = (items ,term) => {
+    searchEmp = (items, term) => {
         if (term.length === 0) {
             return items
         }
@@ -109,14 +110,34 @@ class App extends Component {
         })
     }
 
+    filterEmp = (items, attribute) => {
+        if(attribute === 'all') {
+            return items.filter(item => {
+                return item
+            })
+        } else if (attribute === 'up') {
+            return items.filter(item => {
+                return item.rise
+            })
+        } else if(attribute === 'salary') {
+            return items.filter(item => {
+                return item.salary > 1000
+            })
+        }
+    }
+
     onUpdateTerm = (term) => {
         this.setState({term: term})
     }
 
-    render() {
-        const { data, term } = this.state
-        const visibleData = this.searchEmp(data, term)
+    onUpdateAttribute = (attribute) => {
+        this.setState({filterAttribute: attribute})
+    }
 
+    render() {
+        const { data, term, filterAttribute} = this.state
+        const filterData = this.filterEmp(data,filterAttribute)
+        const visibleData = this.searchEmp(filterData, term)
 
         return (
             <div className="app">
@@ -125,8 +146,8 @@ class App extends Component {
 
                 <div className="search-panel">
                     <SearchPanel onUpdateTerm={this.onUpdateTerm}/>
-                    <AppFilter/>
-                </div> rise: false
+                    <AppFilter filter={filterAttribute} onUpdateAttribute={this.onUpdateAttribute}/>
+                </div>
 
                 <EmployersList data={visibleData} onDelete={this.deleteItem}
                                onToggleProp={this.onToggleProp}/>

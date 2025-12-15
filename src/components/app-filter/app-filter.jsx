@@ -1,19 +1,38 @@
+import {Component} from 'react'
 import './app-filter.css'
 
-const AppFilter = () => {
-    return (
-        <div className="btn-group">
-            <button className="btn btn-light" type="button">
-                Все сотрудники
-            </button>
-            <button className="btn btn-outline-light" type="button">
-                Все на повышение
-            </button>
-            <button className="btn btn-outline-light" type="button">
-                Зарплата > 1000$
-            </button>
-        </div>
-    )
+class AppFilter extends Component {
+    constructor(props) {
+        super(props)
+    }
+
+    buttonsData = [
+        {name: 'all', label: 'Все сотрудники'},
+        {name: 'up', label: 'Все на повышение'},
+        {name: 'salary', label: 'Зарплата > 1000$'},
+    ]
+
+    render () {
+        const {filter, onUpdateAttribute} = this.props
+
+        const buttons = this.buttonsData.map(({name, label}) => {
+            const active = filter === name
+            const classBtn = active ? "btn btn-outline-light active" : "btn btn-outline-light"
+
+            return (
+                <button key={name} className={classBtn} type="button" data-filter={'all'} onClick={() => onUpdateAttribute(name)}>
+                    {label}
+                </button>
+            )
+        })
+
+        return (
+            <div className="btn-group">
+                {buttons}
+            </div>
+        )
+    }
+
 }
 
 export default AppFilter
